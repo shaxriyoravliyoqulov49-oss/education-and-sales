@@ -1,8 +1,1 @@
-"Education & Sales" (ta'lim kurslari va sotuv tizimi) loyihasi uchun GitHub repozitoriyga yuklashga tayyor fayllar to'plamini yaratib ber. 
 
-Quyidagi fayllarni alohida yuklab olinadigan formatda (yoki bitta ZIP arxivda) tayyorla:
-1. README.md — loyiha maqsadi, imkoniyatlari va tuzilmasi haqida chiroyli hujjat.
-2. .gitignore — standart keraksiz fayllar ro'yxati.
-3. Loyihaning asosiy ishchi fayllari (masalan: index.html, styles.css, app.js yoki kerakli o'quv/ma'lumot fayllari).
-
-Har bir fayl to'liq va xatosiz bo'lsin, men ularni to'g'ridan-to'g'ri GitHub'ga yuklay oladigan holatda bo'lsin.
