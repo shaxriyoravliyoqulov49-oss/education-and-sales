@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Louvre Buxoro — 8 Oylik Fransuz Tili Kursi</title>
+  <meta name="description" content="Louvre Buxoro o'quv markazida fransuz tilini 8 oyda noldan o'rganing. Haftada 3 kun dars, oyiga 400 000 so'm. Birinchi sinov darsi bepul!" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .flag-bar {
+      display: inline-flex;
+      width: 24px;
+      height: 16px;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+    .flag-bar span:nth-child(1) { flex: 1; background: #002395; }
+    .flag-bar span:nth-child(2) { flex: 1; background: #ffffff; }
+    .flag-bar span:nth-child(3) { flex: 1; background: #ed2939; }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: #eff6ff;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #2563eb 100%);
+      color: #ffffff;
+      padding: 72px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #dbeafe;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 540px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    .stat-box span {
+      font-size: 0.82rem;
+      color: #bfdbfe;
+    }
+
+    /* Quick Form Card */
+    .hero-card {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.28);
+    }
+
+    .hero-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .hero-card .sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .full-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      margin-top: 6px;
+    }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* Benefits Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #eff6ff;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--primary-dark);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Curriculum Timeline */
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .stage-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .stage-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .stage-card h3 {
+      font-size: 1.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .stage-card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .stage-card li {
+      margin-bottom: 6px;
+    }
+
+    /* Pricing Box */
+    .pricing-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.08);
+    }
+
+    .price-list {
+      list-style: none;
+      margin-top: 14px;
+    }
+
+    .price-list li {
+      padding: 6px 0;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .price-list li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .price-side {
+      text-align: center;
+      background: #f1f5f9;
+      padding: 24px;
+      border-radius: 16px;
+    }
+
+    .price-amount {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .price-period {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--primary-dark);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    details p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #cbd5e1;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    footer a {
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .grid-3,
+      .curriculum-grid,
+      .pricing-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="flag-bar"><span></span><span></span><span></span></span>
+        <span>Louvre Buxoro</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#afzalliklar">Afzalliklar</a>
+        <a href="#dastur">8 Oylik Dastur</a>
+        <a href="#narx">Narx va Jadval</a>
+        <a href="#savollar">Savollar</a>
+      </nav>
+      <a href="https://t.me/louvre_buxoro" target="_blank" class="btn btn-primary">Telegram: @louvre_buxoro</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">📍 Buxoro shahri • Yangi guruhlarga qabul ochiq</span>
+        <h1>Fransuz tilini 8 oyda noldan erkin muloqot darajasigacha o‘rganing</h1>
+        <p>
+          <strong>Louvre Buxoro</strong> o‘quv markazining tizimli 8 oylik dasturi bilan qisqa muddatda to‘g‘ri talaffuz, jonli suhbat va xalqaro imtihonlarga tayyor bo‘ling.
+        </p>
+        <div class="hero-actions">
+          <a href="#royxat" class="btn btn-primary">Bepul sinov darsiga yozilish</a>
+          <a href="#dastur" class="btn btn-outline">O‘quv rejasini ko‘rish</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <strong>8 oy</strong>
+            <span>To‘liq tizimli dastur</span>
+          </div>
+          <div class="stat-box">
+            <strong>Haftada 3 kun</strong>
+            <span>Amaliy jonli darslar</span>
+          </div>
+          <div class="stat-box">
+            <strong>400 000 so‘m</strong>
+            <span>Oylik hamyonbop to‘lov</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card" id="royxat">
+        <h2>Bepul sinov darsiga yoziling</h2>
+        <p class="sub">Ma’lumotlaringizni kiriting — administratorimiz Telegram orqali siz bilan bog‘lanadi.</p>
+        <form id="leadForm">
+          <div class="form-group">
+            <label for="studentName">Ismingiz</label>
+            <input type="text" id="studentName" placeholder="Masalan: Jasurbek" required />
+          </div>
+          <div class="form-group">
+            <label for="studentPhone">Telefon raqamingiz</label>
+            <input type="tel" id="studentPhone" placeholder="+998 90 123 45 67" required />
+          </div>
+          <div class="form-group">
+            <label for="studentGoal">Maqsadingiz</label>
+            <select id="studentGoal">
+              <option value="Noldan fransuz tilini o'rganish">Noldan fransuz tilini o‘rganish</option>
+              <option value="Yevropa / Fransiya grantlari (Campus France)">Yevropa / Fransiya grantlari (Campus France)</option>
+              <option value="Kanada immigratsiya / TCF / DELF">Kanada / Xalqaro sertifikat (DELF / TCF)</option>
+              <option value="Sayohat va erkin muloqot">Sayohat va erkin muloqot</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary full-btn">Telegram orqali ariza yuborish →</button>
+          <p class="form-note">1-dars mutlaqo bepul. Joylar soni guruhda cheklangan.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="afzalliklar">
+    <div class="container">
+      <div class="section-head">
+        <h2>Nega aynan Louvre Buxoro?</h2>
+        <p>Biz shunchaki qoida yodlatmaymiz — birinchi oydanoq fransuz tilida gapirish va tushunish ko‘nikmasini shakllantiramiz.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-circle">🗣️</div>
+          <h3>70% Amaliyot va Jonli Muloqot</h3>
+          <p>Har bir darsda talaffuz (fonetika), dialoglar va real hayotiy vaziyatlar asosida suhbat mashqlari o‘tkaziladi.</p>
+        </div>
+        <div class="card">
+          <div class="icon-circle">🎓</div>
+          <h3>Grant va Sertifikat Yo‘nalishi</h3>
+          <p>Fransiyaning Campus France, Eiffel grantlari hamda DELF A1–B2 imtihon tuzilmasiga mos tayyorgarlik beriladi.</p>
+        </div>
+        <div class="card">
+          <div class="icon-circle">📊</div>
+          <h3>Oylik Nazorat va Natija</h3>
+          <p>Har oy yakunida o‘quvchining o‘zlashtirish darajasi test va og‘zaki suhbat orqali baholanib, tahlil qilinadi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dastur" style="background: #ffffff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <h2>8 Oylik O‘quv Dasturi Tuzilmasi</h2>
+        <p>Haftada 3 kunlik muntazam darslar orqali bosqichma-bosqich yuqori natijaga chiqasiz.</p>
+      </div>
+      <div class="curriculum-grid">
+        <div class="stage-card">
+          <span class="stage-tag">1–2-oylar • A1 Boshlang‘ich</span>
+          <h3>Talaffuz va Asosiy Muloqot</h3>
+          <ul>
+            <li>Fransuz alifbosi, o‘qish qoidalari va to‘g‘ri talaffuz bazasi</li>
+            <li>Tanishuv, oila, kasb, vaqt va kundalik mavzularda erkin gaplashish</li>
+            <li>800+ eng faol so‘z va asosiy fe’l zamonlari (Présent)</li>
+          </ul>
+        </div>
+        <div class="stage-card">
+          <span class="stage-tag">3–4-oylar • A2 Mustahkamlash</span>
+          <h3>Hayotiy Vaziyatlar va Tinglab Tushunish</h3>
+          <ul>
+            <li>Sayohat, do‘kon, restoran, shifoxona va o‘qish mavzularida muloqot</li>
+            <li>O‘tgan va kelasi zamonlar (Passé Composé, Futur Proche)</li>
+            <li>Fransuzcha audio va qisqa videolarni tushunish ko‘nikmasi</li>
+          </ul>
+        </div>
+        <div class="stage-card">
+          <span class="stage-tag">5–6-oylar • B1 Mustaqil Daraja</span>
+          <h3>Erkin Fikr Bildirish va Yozma Nutq</h3>
+          <ul>
+            <li>Ijtimoiy mavzularda bahs-munozara qilish va o‘z fikrini asoslash</li>
+            <li>Rasmiy xat, esse va motivatsion xat yozish asoslari</li>
+            <li>2500+ so‘z boyligi va murakkab grammatik konstruksiyalar</li>
+          </ul>
+        </div>
+        <div class="stage-card">
+          <span class="stage-tag">7–8-oylar • B1+/B2 Yakuniy Bosqich</span>
+          <h3>DELF Imtihonlari va Suhbatga Tayyorgarlik</h3>
+          <ul>
+            <li>Xalqaro DELF/TCF formatidagi to‘liq sinov imtihonlari</li>
+            <li>Universitet va elchixona suhbatlari (Interview) simulyatsiyasi</li>
+            <li>Yakuniy sertifikat va keyingi ta’lim bosqichi bo‘yicha yo‘nalish</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="narx">
+    <div class="container">
+      <div class="section-head">
+        <h2>Kurs Narxi va Shartlari</h2>
+        <p>Hech qanday yashirin to‘lovlarsiz, aniq va tushunarli shartlar asosida o‘qing.</p>
+      </div>
+      <div class="pricing-box">
+        <div>
+          <h3 style="font-size: 1.4rem; color: var(--primary-dark);">Fransuz tili — To‘liq 8 oylik kurs</h3>
+          <ul class="price-list">
+            <li>Darslar haftada 3 kun o‘tkaziladi</li>
+            <li>Barcha o‘quv qo‘llanmalar va audio materiallar bepul beriladi</li>
+            <li>Har oylik nazorat imtihonlari va qo‘shimcha speaking klublar</li>
+            <li>Birinchi tanishuv va sinov darsi mutlaqo bepul</li>
+          </ul>
+        </div>
+        <div class="price-side">
+          <div class="price-amount">400 000 so‘m</div>
+          <div class="price-period">1 oylik to‘lov (12 ta dars)</div>
+          <a href="https://t.me/louvre_buxoro" target="_blank" class="btn btn-primary full-btn">Joy band qilish</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="savollar" style="background: #ffffff; border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <h2>Ko‘p Beriladigan Savollar</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Oldin umuman fransuz tilini o‘rganmaganman, noldan boshlasam eplay olamanmi?</summary>
+          <p>Albatta. Dasturimiz aynan noldan boshlovchilar uchun tuzilgan bo‘lib, dastlabki darslardanoq harflar, o‘qish qoidalari va sodda iboralar bosqichma-bosqich o‘rgatiladi.</p>
+        </details>
+        <details>
+          <summary>Darslar qaysi kunlari va soat nechada bo‘ladi?</summary>
+          <p>Darslar haftada 3 kun (Dushanba-Chorshanba-Juma yoki Seshanba-Payshanba-Shanba) ertalabki, tushki va kechki guruhlarda tashkil etiladi. Sizga qulay vaqtni sinov darsida tanlashingiz mumkin.</p>
+        </details>
+        <details>
+          <summary>Birinchi sinov darsiga qanday yozilsam bo‘ladi?</summary>
+          <p>Yuqoridagi shaklni to‘ldiring yoki Telegram orqali <a href="https://t.me/louvre_buxoro" target="_blank">@louvre_buxoro</a> manziliga «Fransuz tili» deb yozing — administratorimiz darhol sizga guruh vaqtlarini yuboradi.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p style="font-size: 1.1rem; color: #ffffff; font-weight: 700; margin-bottom: 6px;">Louvre Buxoro — Fransuz Tili Markazi</p>
+      <p style="margin-bottom: 12px;">Buxoro shahri • Telegram: <a href="https://t.me/louvre_buxoro" target="_blank">@louvre_buxoro</a></p>
+      <p style="font-size: 0.85rem; opacity: 0.8;">© 2026 Louvre Buxoro. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("leadForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const phone = document.getElementById("studentPhone").value.trim();
+      const goal = document.getElementById("studentGoal").value;
+
+      const message =
+        "Assalomu alaykum! Louvre Buxoro fransuz tili kursiga bepul sinov darsiga yozilmoqchiman.%0A%0A" +
+        "👤 Ism: " + encodeURIComponent(name) + "%0A" +
+        "📞 Telefon: " + encodeURIComponent(phone) + "%0A" +
+        "🎯 Maqsad: " + encodeURIComponent(goal);
+
+      window.open("https://t.me/louvre_buxoro?text=" + message, "_blank");
+    });
+  </script>
+</body>
+</html>
